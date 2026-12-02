@@ -1,0 +1,12 @@
+# What an agent runs before it pushes: the CI's fast subset. Read from the default branch only.
+# Two stacks in one file: the Repository object grants npm (packages), node (mise's Node download)
+# and maven (the wrapper's Maven distribution and the dependencies, from Maven Central).
+version: 1
+timeoutMinutes: 15
+tools: [node, java]
+definedBy: [mise.toml, package.json, package-lock.json, jvm/pom.xml, jvm/.mvn/wrapper/maven-wrapper.properties, .github/workflows/ci.yaml]
+steps:
+  - {name: npm-install, run: npm ci --no-audit --no-fund, ci: node}
+  - {name: node-unit, run: npm test, ci: node}
+  - {name: mvn-resolve, run: cd jvm && ./mvnw -B -q dependency:go-offline, ci: java, stopOnFailure: true}
+  - {name: java-unit, run: cd jvm && ./mvnw -B test, ci: java}
