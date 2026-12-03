@@ -9,3 +9,7 @@ test("newest picks the higher version", () => {
 test("newest refuses an invalid version", () => {
   assert.throws(() => newest("1.2", "1.0.0"), /invalid version/);
 });
+
+test("newest returns either argument when both versions are equal", () => {
+  assert.equal(newest("2.0.0", "2.0.0"), "2.0.0");
+});
