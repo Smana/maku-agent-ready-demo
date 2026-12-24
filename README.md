@@ -9,6 +9,4 @@ before it pushes. See [Make a repository ready](https://maku.build/docs/use/make
 
 ## Local verification
 
-Run `npm test` for the Node module and `cd jvm && ./mvnw -B test` for the Java module.
-
-Both checks also run in CI on every pull request.
+Run `npm test` for the Node module and `cd jvm && ./mvnw -B test` for the Java module; both also run in CI on every pull request.
