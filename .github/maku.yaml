@@ -1,7 +1,7 @@
 # Names the agent factory that may act on this repository (Maku ownership fence).
 factory: aws-0
 capabilities:
-  - aws0-eks-logs-v1
-  - aws0-rds-smoke-v1
-  - aws0-rds-reviewed-v1
-  - aws0-plan-staging-v1
+  - aws0-eks-logs-v2
+  - aws0-rds-smoke-v2
+  - aws0-rds-reviewed-v2
+  - aws0-plan-staging-v2
