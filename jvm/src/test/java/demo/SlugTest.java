@@ -14,4 +14,9 @@ class SlugTest {
   void dropsAccents() {
     assertEquals("cafe-creme", Slug.of("Café crème"));
   }
+
+  @Test
+  void keepsDigitsAndDashesTheRest() {
+    assertEquals("release-2-10-notes", Slug.of("Release 2.10 notes"));
+  }
 }
