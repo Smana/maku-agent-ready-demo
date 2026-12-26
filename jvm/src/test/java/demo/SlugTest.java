@@ -14,4 +14,9 @@ class SlugTest {
   void dropsAccents() {
     assertEquals("cafe-creme", Slug.of("Café crème"));
   }
+
+  @Test
+  void collapsesSeparatorsAndTrims() {
+    assertEquals("hello-world", Slug.of("  --Hello   World--  "));
+  }
 }
