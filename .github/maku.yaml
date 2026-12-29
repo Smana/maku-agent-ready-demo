@@ -1,2 +1,2 @@
 # Names the agent factory that may act on this repository (Maku ownership fence).
-factory: aws-0
+factory: gcp-0
